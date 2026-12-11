@@ -1,0 +1,10 @@
+{
+  "recipient": "age1example",
+  "destination": "<existing archive folder>",
+  "sources": {
+    "Budget": "<closed Desktop budget directory>",
+    "Server": "<closed Desktop profile directory>",
+    "Project": "<private project folder>"
+  },
+  "requireClosed": true
+}

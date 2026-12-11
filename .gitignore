@@ -1,0 +1,14 @@
+/*
+!/.gitignore
+!/README.md
+!/package.json
+!/package-lock.json
+!/config.example.json
+!/review.cjs
+!/backup.py
+!/backup-task.ps1
+!/docs/
+!/docs/operations.md
+!/tests/
+!/tests/verify.cjs
+!/tests/verify_backup.py
