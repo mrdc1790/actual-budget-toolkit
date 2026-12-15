@@ -14,9 +14,23 @@ async function review(archive, month) {
       await api.importBudget(path.resolve(archive));
       const budget = await api.getBudgetMonth(month);
       const categories = budget.categoryGroups.filter(group => !group.is_income)
-        .flatMap(group => group.categories)
-        .map(({ name, budgeted, spent, balance }) => ({ name, budgeted, spent, balance }));
-      return { month, toBudget: budget.toBudget, categories };
+        .flatMap(group => group.categories.map(({ id, name, budgeted, spent, balance }) => ({ id, name, budgeted, spent, balance })));
+      const definitions = await api.runQuery(api.q('categories').select(['id', 'goal_def']));
+      const graphical = new Map(definitions.data.filter(row => row.goal_def)
+        .map(row => [row.id, JSON.parse(row.goal_def)]));
+      const goals = [];
+      for (const category of categories) {
+        const id = category.id;
+        const definition = graphical.get(id);
+        if (!definition) continue;
+        let projected = null;
+        try { projected = await api.getCategoryTemplateAmount(month, id); } catch {}
+        const gap = Number.isSafeInteger(projected) ? Math.max(0, projected - category.budgeted) : null;
+        goals.push({ name: category.name, projected, gap });
+      }
+      return { month, toBudget: budget.toBudget, negativeCategories: categories.filter(row => row.balance < 0),
+        goalGaps: goals.filter(row => row.gap > 0), unevaluatedGoals: goals.filter(row => row.gap === null),
+        graphicalCount: categories.filter(row => graphical.has(row.id)).length, categories };
     } finally {
       await api.shutdown();
     }

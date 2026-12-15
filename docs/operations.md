@@ -4,6 +4,8 @@
 
 Use a recent **Settings → Data → Export data** ZIP. The pinned Actual API is 26.12.0. Test upgrades against disposable imports and check that expense groups and integer cent amounts still match. This toolkit reads month balances. Graphical and note automations vary by release, and a portable export alone does not recover server credentials.
 
+The review discovers categories dynamically and reports three separate checks: To Budget, negative category balances, and remaining funding on readable graphical automation targets. A zero To Budget means cash is assigned; it does not mean category balances are nonnegative or automation targets are fully funded. Categories without readable graphical rules are not counted as funded goals.
+
 Test any proposed automation against an isolated import. Record baseline transactions, accounts, rules, schedules and existing allocations. Change only that copy and check projections for a funded month, rollover, repeated application, and insufficient cash. Template overwrite can replace existing allocations. Verify the approved changes and create a post-change export.
 
 | Strategy | Example |
@@ -11,6 +13,7 @@ Test any proposed automation against an isolated import. Record baseline transac
 | Refill | Bring bike supplies back to a $40 monthly cap |
 | Accumulation | Add $20 each month for future repairs |
 | Contribution | Set aside a fixed $35 monthly bill payment |
+| Pet supplies / veterinary reserve | Refill food and litter to a monthly cap; accumulate a fixed monthly amount for irregular vet care |
 | Target by date | Save $180 for a confirmed September renewal |
 | Manual | Assign cash to one-off purchases as needed |
 
