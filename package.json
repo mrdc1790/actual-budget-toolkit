@@ -1,1 +1,1 @@
-{"name":"actual-budget-toolkit","version":"0.1.0","private":true,"scripts":{"test":"node tests/verify.cjs","review":"node review.cjs"},"dependencies":{"@actual-app/api":"26.12.0"}}
+{"name":"actual-budget-toolkit","version":"0.1.0","private":true,"license":"MIT","scripts":{"test":"node tests/verify.cjs","review":"node review.cjs"},"dependencies":{"@actual-app/api":"26.12.0"}}
