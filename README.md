@@ -1,13 +1,15 @@
 # Actual Budget Toolkit
 
-Review a portable Actual Budget export without connecting to its server. Create dated, encrypted copies of a closed Desktop budget, server profile, and supporting files.
+An independent companion toolkit for [Actual Budget](https://github.com/actualbudget/actual). Review a portable budget export offline and create dated, encrypted recovery points from a closed Actual Desktop installation.
 
 - `review.cjs` imports a ZIP into a temporary offline Actual API directory and reports allocation, spending, and balance in integer cents.
 - `backup.py` streams source files through age, checks that the source inventory stayed stable, and verifies the staged destination by SHA-256. Each run has a unique name. A recovery point consists of the archive and its checksum sidecar.
-- `backup-task.ps1` produces a disabled weekly Task Scheduler definition for review.
+- `backup-task.ps1` writes a disabled weekly Windows Task Scheduler XML definition for review. Task registration and operation of an Actual server are separate steps.
 - `tests` creates fictional budgets and recovery files at runtime.
 
 Use Node.js 22 or later and Python 3.12 or later. Install age and age-keygen for backup and recovery.
+
+The pinned Actual API depends on a native SQLite add-on. For a fresh install on Windows, install the Visual Studio C++ build workload if `npm ci` needs to compile it. See the [node-gyp Windows prerequisites](https://github.com/nodejs/node-gyp#on-windows).
 
 ```powershell
 npm ci

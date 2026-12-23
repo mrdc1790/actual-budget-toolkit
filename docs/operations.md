@@ -1,5 +1,15 @@
 # Operations
 
+## What each tool handles
+
+| Input | Tool | Output and scope |
+| --- | --- | --- |
+| Portable budget ZIP | `review.cjs` | Budget checks from an isolated local import using the pinned Actual API. The input ZIP stays unchanged. |
+| Closed Desktop budget, server profile, and supporting files | `backup.py` | Dated age-encrypted archive and SHA-256 sidecar in the configured destination. |
+| Backup configuration | `backup-task.ps1` | Disabled Windows Task Scheduler XML for inspection. |
+
+Actual handles client storage, synchronization, and its built-in backups. The toolkit adds offline review and an encrypted copy workflow. See [Actual's backup guide](https://actualbudget.org/docs/backup-restore/backup/) and [API documentation](https://actualbudget.org/docs/api/).
+
 ## Read-only review and safe rehearsal
 
 Use a recent **Settings → Data → Export data** ZIP. The pinned Actual API is 26.12.0. Test upgrades against disposable imports and check that expense groups and integer cent amounts still match. This toolkit reads month balances. Graphical and note automations vary by release, and a portable export alone does not recover server credentials.
@@ -25,7 +35,9 @@ Run `python backup.py path/to/config.json` with Actual Desktop closed. Compare t
 
 On a replacement PC, download the archive and sidecar, run `Get-FileHash -Algorithm SHA256 ARCHIVE` and compare the digest. Run `age -d -i recovery-key.txt -o recovered.tar.gz ARCHIVE` and extract in a private folder. Use a fresh Actual profile to import a portable budget export. To recover from cold Desktop files, quit the app, preserve any existing profile, restore the budget and server profile in the active locations, and then verify the matching release opens the budget. Confirm health, security, and account links before resuming. Some sign-ins may require reauthentication.
 
-For a disconnected copy, copy the archive and sidecar to an external drive. Compute SHA-256 from that drive, compare with the sidecar, eject, and disconnect. Periodically repeat the restore from that copy.
+For a disconnected copy, copy the archive and sidecar to an external drive. Compute SHA-256 from that drive, compare with the sidecar, eject, and disconnect.
+
+Periodically rehearse recovery from the copy you would actually use after losing the host. Retrieve the identity independently, verify and decrypt the archive, then open the budget in an isolated Actual profile. Compare the latest expected transactions, balances, and saved rules with the snapshot. If you also back up sync-server data, start a compatible disposable local server with the restored data and check that a fresh client can authenticate, download, and open the expected budget. Keep the recovered copy disconnected from the production sync server during the drill. Record which checks passed and remove the temporary decrypted files afterward.
 
 ## Windows loopback server
 
